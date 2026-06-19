@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivam Sury — Demand Generation Strategist</title>
+<style>
+  :root{
+    --cream:#f8f5ef;
+    --paper:#efe9df;
+    --dark:#241b1e;
+    --dark2:#2c2125;
+    --ink:#19171a;
+    --sub:#6f6a63;
+    --line:rgba(25,23,26,0.12);
+    --line-dark:rgba(255,255,255,0.14);
+    --accent:#b5512f;
+    --accent-soft:#e9d9cf;
+    --cream-text:#f3eee6;
+    --sub-dark:#a89f97;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system, 'Helvetica Neue', Arial, sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 40px;}
+  a{color:inherit;}
+  .fade{opacity:0.32;}
+
+  /* ---------------- NAV ---------------- */
+  .nav{
+    position:sticky;top:0;z-index:80;
+    background:rgba(248,245,239,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{
+    display:flex;justify-content:space-between;align-items:center;
+    height:68px;max-width:1120px;
+  }
+  .nav .logo{
+    font-weight:700;font-size:14.5px;letter-spacing:1px;text-decoration:none;
+    text-transform:uppercase;
+  }
+  .nav .logo span{color:var(--accent);}
+  .nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;}
+  .nav a.navlink{
+    text-decoration:none;font-size:13.5px;font-weight:600;color:var(--sub);
+    letter-spacing:0.2px;
+  }
+  .nav a.navlink:hover{color:var(--ink);}
+  .nav .nav-cta{
+    background:var(--ink);color:#fff;text-decoration:none;
+    font-size:13px;font-weight:600;padding:10px 20px;border-radius:999px;
+  }
+  @media (max-width:760px){ .nav ul{display:none;} }
+
+  /* ---------------- HERO (split) ---------------- */
+  .hero{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    min-height:88vh;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-left{
+    display:flex;flex-direction:column;justify-content:center;
+    padding:60px 56px 60px 40px;
+  }
+  .tag{
+    display:inline-block;
+    font-size:11.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+    border:1px solid var(--ink);border-radius:999px;
+    padding:5px 13px;margin-bottom:30px;
+    width:max-content;
+  }
+  .tag.light{border-color:var(--line-dark);color:var(--cream-text);}
+  h1.display{
+    font-size:clamp(34px, 4.6vw, 50px);
+    line-height:1.18;
+    font-weight:700;
+    letter-spacing:-1px;
+    margin:0 0 28px;
+    max-width:480px;
+  }
+  .hero-sub{
+    font-size:16.5px;
+    color:var(--sub);
+    max-width:420px;
+    margin:0 0 38px;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    text-decoration:none;
+    font-size:14px;font-weight:700;
+    padding:13px 24px;border-radius:999px;
+    transition:all .15s ease;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .btn-primary{background:var(--ink);color:#fff;}
+  .btn-primary:hover{background:var(--accent);}
+  .btn-outline{border:1.5px solid var(--ink);color:var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:#fff;}
+  .btn-on-dark{border:1.5px solid var(--line-dark);color:#fff;}
+  .btn-on-dark:hover{background:#fff;color:var(--ink);}
+  .btn-fill-dark{background:#fff;color:var(--dark);}
+  .btn-fill-dark:hover{background:var(--accent);color:#fff;}
+
+  .hero-right{
+    background:var(--dark);
+    position:relative;
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hero-right::before{
+    content:"";position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 56px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 56px);
+  }
+  .hero-right::after{
+    content:"";position:absolute;top:-120px;left:-80px;
+    width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle, rgba(181,81,47,0.35), transparent 70%);
+  }
+  .float-card{
+    position:absolute;
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:14px;
+    padding:16px 20px;
+    backdrop-filter:blur(6px);
+    color:#fff;
+    z-index:2;
+    width:230px;
+  }
+  .float-card .label{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:0.8px;
+    text-transform:uppercase;color:#e6a182;margin-bottom:8px;
+  }
+  .float-card .headline{font-size:15px;font-weight:700;margin:0 0 4px;}
+  .float-card .detail{font-size:12.5px;color:var(--sub-dark);margin:0;}
+  .card-1{top:18%;left:8%;}
+  .card-2{bottom:16%;right:7%;width:200px;}
+  .center-mark{
+    position:relative;z-index:1;
+    width:220px;height:220px;border-radius:50%;
+    border:1px dashed rgba(255,255,255,0.25);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .center-mark::before{
+    content:"";width:130px;height:130px;border-radius:50%;
+    border:1px dashed rgba(255,255,255,0.25);
+    position:absolute;
+  }
+  .center-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);}
+
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr;min-height:auto;}
+    .hero-right{min-height:380px;}
+    .hero-left{padding:100px 24px 50px;}
+  }
+
+  /* ---------------- SECTION SHELLS ---------------- */
+  section{padding:110px 0;}
+  section.tight{padding:90px 0;}
+  .section-title{
+    font-size:clamp(30px, 4.2vw, 46px);
+    font-weight:700;letter-spacing:-1px;line-height:1.12;
+    margin:18px 0 0;
+  }
+  .section-rule{border-top:1px solid var(--line);margin-bottom:46px;}
+  section.on-dark{background:var(--dark);color:var(--cream-text);}
+  section.on-dark .section-rule{border-top:1px solid var(--line-dark);}
+  section.on-dark .sub{color:var(--sub-dark);}
+  section.on-paper{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+  /* ---------------- PROBLEM GRID ---------------- */
+  .problem-grid{
+    display:grid;grid-template-columns:1fr 1fr;
+    border-top:1px solid var(--line-dark);
+  }
+  .problem-item{
+    padding:34px 36px 34px 0;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .problem-item:nth-child(odd){border-right:1px solid var(--line-dark);padding-right:36px;}
+  .problem-item:nth-child(even){padding-left:36px;}
+  .dotgrid{
+    display:grid;grid-template-columns:repeat(3,7px);gap:5px;margin-bottom:18px;
+  }
+  .dotgrid span{width:7px;height:7px;border-radius:1px;background:rgba(255,255,255,0.3);}
+  .dotgrid span.on{background:var(--accent);}
+  .problem-item h3{font-size:19px;font-weight:700;margin:0 0 10px;}
+  .problem-item p{font-size:14.5px;color:var(--sub-dark);margin:0;max-width:420px;}
+  @media (max-width:760px){
+    .problem-grid{grid-template-columns:1fr;}
+    .problem-item:nth-child(odd){border-right:none;padding-right:0;}
+    .problem-item:nth-child(even){padding-left:0;}
+  }
+
+  /* ---------------- VISION ---------------- */
+  .vision-wrap{position:relative;}
+  .vision-blob{
+    position:absolute;top:-60px;right:0;width:320px;height:320px;
+    background:radial-gradient(circle at 30% 30%, var(--accent-soft), transparent 70%);
+    border-radius:50%;z-index:0;
+  }
+  .vision-statement{
+    position:relative;z-index:1;
+    font-size:clamp(24px, 3.4vw, 36px);
+    font-weight:600;letter-spacing:-0.5px;line-height:1.32;
+    max-width:760px;
+  }
+
+  /* ---------------- APPROACH (alternating) ---------------- */
+  .approach-item{
+    display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;
+    padding:64px 0;border-bottom:1px solid var(--line);
+  }
+  .approach-item:last-child{border-bottom:none;}
+  .approach-item.reverse .approach-visual{order:2;}
+  .approach-num{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:1px;margin-bottom:14px;}
+  .approach-item h3{font-size:24px;font-weight:700;margin:0 0 12px;letter-spacing:-0.3px;}
+  .approach-item p{font-size:15.5px;color:#42403c;max-width:420px;margin:0;}
+  .approach-visual{
+    background:var(--paper);border:1px solid var(--line);border-radius:18px;
+    height:240px;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .approach-visual::before{
+    content:"";position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(0deg, rgba(25,23,26,0.05) 0 1px, transparent 1px 30px),
+      repeating-linear-gradient(90deg, rgba(25,23,26,0.05) 0 1px, transparent 1px 30px);
+  }
+  .mini-card{
+    position:relative;z-index:1;
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:12px 16px;box-shadow:0 12px 24px -10px rgba(25,23,26,0.18);
+    font-size:12.5px;
+  }
+  .mini-card .mc-label{font-size:10px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:var(--accent);margin-bottom:5px;display:block;}
+  .mini-card .mc-num{font-size:20px;font-weight:700;}
+  .bars{display:flex;align-items:flex-end;gap:6px;position:relative;z-index:1;}
+  .bars div{width:14px;background:var(--accent);border-radius:3px 3px 0 0;opacity:0.85;}
+  .bars div:nth-child(even){background:var(--ink);opacity:0.55;}
+  .funnel-shape{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .funnel-shape .f{height:18px;border-radius:3px;background:var(--accent);opacity:0.8;}
+  .map-dots{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+  .map-dots span{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);display:block;}
+  .map-dots span.hot{background:var(--accent);border-color:var(--accent);}
+  @media (max-width:780px){
+    .approach-item, .approach-item.reverse{grid-template-columns:1fr;gap:24px;}
+    .approach-item.reverse .approach-visual{order:0;}
+  }
+
+  /* ---------------- LOGO / WORKED WITH ---------------- */
+  .worked-list{
+    display:flex;flex-wrap:wrap;gap:14px;
+  }
+  .worked-pill{
+    border:1px solid var(--line-dark);border-radius:999px;
+    padding:11px 22px;font-size:14.5px;font-weight:600;color:var(--cream-text);
+  }
+
+  /* ---------------- WINS CARDS ---------------- */
+  .wins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .win-card{
+    border-radius:18px;padding:30px 26px;min-height:280px;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .win-card.c1{background:var(--paper);border:1px solid var(--line);}
+  .win-card.c2{background:var(--dark);color:var(--cream-text);}
+  .win-card.c3{background:#fff;border:1px solid var(--line);}
+  .win-metric{font-size:38px;font-weight:700;letter-spacing:-1px;}
+  .win-card.c2 .win-metric{color:#fff;}
+  .win-card h4{font-size:15.5px;font-weight:700;margin:14px 0 8px;}
+  .win-card p{font-size:13.5px;margin:0;}
+  .win-card.c1 p, .win-card.c3 p{color:var(--sub);}
+  .win-card.c2 p{color:var(--sub-dark);}
+  @media (max-width:860px){.wins-grid{grid-template-columns:1fr;}}
+
+  /* ---------------- BACKGROUND / EDUCATION ---------------- */
+  .edu-list{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .edu-item{border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:#fff;}
+  .edu-school{font-weight:700;font-size:15.5px;margin-bottom:4px;}
+  .edu-detail{font-size:13.5px;color:var(--sub);}
+  @media (max-width:700px){.edu-list{grid-template-columns:1fr;}}
+
+  /* ---------------- CLOSING CTA ---------------- */
+  .cta-section{
+    background:var(--dark);color:#fff;position:relative;overflow:hidden;
+    text-align:left;
+  }
+  .cta-section::before{
+    content:"";position:absolute;right:-10%;bottom:-30%;width:70%;height:140%;
+    background:radial-gradient(circle at 60% 40%, rgba(181,81,47,0.25), transparent 65%);
+  }
+  .cta-bg-text{
+    position:absolute;top:30px;left:40px;right:40px;
+    font-size:clamp(60px,11vw,150px);font-weight:700;letter-spacing:-3px;
+    color:rgba(255,255,255,0.045);
+    line-height:0.9;white-space:nowrap;pointer-events:none;
+  }
+  .cta-section .wrap{position:relative;z-index:1;}
+  .cta-section .section-rule{border-top:1px solid var(--line-dark);}
+  .cta-section h2{
+    font-size:clamp(30px,5vw,52px);font-weight:700;letter-spacing:-1.2px;
+    margin:18px 0 20px;max-width:620px;
+  }
+  .cta-section p{font-size:16.5px;color:var(--sub-dark);max-width:460px;margin:0 0 36px;}
+
+  /* ---------------- FOOTER ---------------- */
+  footer.foot{
+    background:var(--dark);color:var(--sub-dark);
+    border-top:1px solid var(--line-dark);
+    padding:26px 0 34px;
+  }
+  footer.foot .wrap{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    font-size:13px;
+  }
+  footer.foot a{text-decoration:none;color:var(--sub-dark);}
+  footer.foot a:hover{color:#fff;}
+  footer.foot .flinks{display:flex;gap:22px;}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">Shivam Sury<span>.</span></a>
+    <ul>
+      <li><a class="navlink" href="#problem">Context</a></li>
+      <li><a class="navlink" href="#approach">Approach</a></li>
+      <li><a class="navlink" href="#wins">Wins</a></li>
+      <li><a class="navlink" href="#background">Background</a></li>
+    </ul>
+    <a class="nav-cta" href="mailto:shivamsury2000@gmail.com">Get in touch</a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-left">
+    <span class="tag">Demand Generation Strategist · Toronto</span>
+    <h1 class="display"><span class="fade">Most marketers chase channels.</span> I build systems that scale them.</h1>
+    <p class="hero-sub">T-shaped, generalist marketer with deep expertise in paid acquisition. Currently at Mercator.ai, previously Alexi — pairing performance marketing with AI-built workflows.</p>
+    <div class="hero-actions">
+      <a href="mailto:shivamsury2000@gmail.com" class="btn btn-primary">Get In Touch</a>
+      <a href="https://www.linkedin.com/in/shivamsury" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="float-card card-1">
+      <span class="label">Live · Alexi 2025</span>
+      <p class="headline">Paid spend down 75%</p>
+      <p class="detail">CPQL improved 3x across consolidated channels.</p>
+    </div>
+    <div class="center-mark"><div class="center-dot"></div></div>
+    <div class="float-card card-2">
+      <span class="label">G2 · Winter 2026</span>
+      <p class="headline">#2 of 60</p>
+      <p class="detail">High Performer badge, Legal Research category.</p>
+    </div>
+  </div>
+</header>
+
+<section class="on-dark" id="problem">
+  <div class="wrap">
+    <span class="tag light">Context</span>
+    <h2 class="section-title fade">Marketing is harder than it looks.</h2>
+  </div>
+  <div class="wrap" style="margin-top:50px;">
+    <div class="problem-grid">
+      <div class="problem-item">
+        <div class="dotgrid"><span class="on"></span><span></span><span></span><span></span><span class="on"></span><span></span><span></span><span></span><span class="on"></span></div>
+        <h3>Budgets are tighter</h3>
+        <p>Teams are expected to do more with less, and inefficient spend doesn't survive a board review.</p>
+      </div>
+      <div class="problem-item">
+        <div class="dotgrid"><span></span><span class="on"></span><span></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span class="on"></span><span></span></div>
+        <h3>Channels fragment fast</h3>
+        <p>New platforms — Microsoft, Reddit, G2 — show up before there's a playbook for any of them.</p>
+      </div>
+      <div class="problem-item">
+        <div class="dotgrid"><span class="on"></span><span class="on"></span><span></span><span></span><span class="on"></span><span></span><span></span><span class="on"></span><span class="on"></span></div>
+        <h3>Attribution is murky</h3>
+        <p>Long B2B sales cycles make it hard to tie a dollar of spend to a dollar of revenue.</p>
+      </div>
+      <div class="problem-item">
+        <div class="dotgrid"><span></span><span></span><span class="on"></span><span class="on"></span><span></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+        <h3>AI changes the job weekly</h3>
+        <p>The tools shift faster than most teams can absorb — fluency is now a moving target.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap vision-wrap">
+    <div class="vision-blob"></div>
+    <span class="tag">Approach</span>
+    <p class="vision-statement">I treat marketing as a system, not a list of channels — and use data (and increasingly AI) to keep that system honest about what's actually working.</p>
+  </div>
+</section>
+
+<section class="on-paper" id="approach">
+  <div class="wrap">
+    <div class="section-rule"></div>
+    <span class="tag">How I Work</span>
+    <h2 class="section-title">Four habits behind every channel I've scaled.</h2>
+
+    <div style="margin-top:30px;">
+      <div class="approach-item">
+        <div>
+          <div class="approach-num">01 — Allocation</div>
+          <h3>Channel testing &amp; budget reallocation</h3>
+          <p>Launch and test new channels deliberately, pull back underperformers fast, and keep shifting spend toward the highest-ROI mix instead of defending sunk cost.</p>
+        </div>
+        <div class="approach-visual">
+          <div class="bars">
+            <div style="height:30px;"></div>
+            <div style="height:70px;"></div>
+            <div style="height:45px;"></div>
+            <div style="height:95px;"></div>
+            <div style="height:60px;"></div>
+            <div style="height:110px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="approach-item reverse">
+        <div>
+          <div class="approach-num">02 — Funnel Design</div>
+          <h3>Funnel &amp; attribution modelling</h3>
+          <p>Define stage-specific qualification criteria and retargeting rules so sales and marketing agree on what a "qualified" lead actually means — then document it so it survives past you.</p>
+        </div>
+        <div class="approach-visual">
+          <div class="funnel-shape">
+            <div class="f" style="width:140px;"></div>
+            <div class="f" style="width:108px;"></div>
+            <div class="f" style="width:78px;"></div>
+            <div class="f" style="width:48px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="approach-item">
+        <div>
+          <div class="approach-num">03 — Market Mapping</div>
+          <h3>Competitive &amp; presence mapping</h3>
+          <p>Build a market presence from scratch — like a G2 marketplace listing or an AEO/GEO strategy — by mapping where buyers actually look before a sales rep ever shows up.</p>
+        </div>
+        <div class="approach-visual">
+          <div class="map-dots">
+            <span></span><span class="hot"></span><span></span><span></span><span></span>
+            <span></span><span></span><span class="hot"></span><span></span><span class="hot"></span>
+            <span class="hot"></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="approach-item reverse">
+        <div>
+          <div class="approach-num">04 — Creative Testing</div>
+          <h3>Creative &amp; campaign experimentation</h3>
+          <p>Run a steady cadence of creative reviews — formats, messaging, concepts — with designers, so the ad account is always testing something instead of coasting on last quarter's winner.</p>
+        </div>
+        <div class="approach-visual">
+          <div class="mini-card">
+            <span class="mc-label">Avg. CTR</span>
+            <div class="mc-num">0.75–1%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="on-dark">
+  <div class="wrap">
+    <div class="section-rule"></div>
+    <span class="tag light">Worked With</span>
+    <h2 class="section-title fade" style="margin-bottom:36px;">Brand-side and agency-side, across very different products.</h2>
+    <div class="worked-list">
+      <span class="worked-pill">Mercator.ai</span>
+      <span class="worked-pill">Alexi</span>
+      <span class="worked-pill">Circle.so</span>
+      <span class="worked-pill">Coinbase</span>
+      <span class="worked-pill">FingerprintJS</span>
+      <span class="worked-pill">Canon</span>
+      <span class="worked-pill">Humber College</span>
+      <span class="worked-pill">CIBC</span>
+    </div>
+  </div>
+</section>
+
+<section id="wins">
+  <div class="wrap">
+    <div class="section-rule"></div>
+    <span class="tag">Selected Wins</span>
+    <h2 class="section-title" style="margin-bottom:46px;">A few numbers worth asking about.</h2>
+    <div class="wins-grid">
+      <div class="win-card c1">
+        <div class="win-metric">75%↓</div>
+        <div>
+          <h4>Paid spend cut, ROI improved</h4>
+          <p>Consolidated and optimized campaigns across Google, Facebook, and LinkedIn at Alexi, reducing total paid spend by ~75% while improving cost-per-qualified-lead by 3x.</p>
+        </div>
+      </div>
+      <div class="win-card c2">
+        <div class="win-metric">#2 / 60</div>
+        <div>
+          <h4>G2 High Performer, from zero</h4>
+          <p>Built the business case, presented to the VP of Finance, and coordinated design, product, and CS to launch a G2 presence that hit the Winter 2026 High Performer badge in 5 months.</p>
+        </div>
+      </div>
+      <div class="win-card c3">
+        <div class="win-metric">$3.8M+</div>
+        <div>
+          <h4>Annual spend managed, agency-side</h4>
+          <p>Ran paid acquisition for B2B SaaS, D2C, and crypto clients including Circle.so, Coinbase, FingerprintJS, and Canon — exceeding KPIs across a diverse portfolio.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="on-paper" id="background">
+  <div class="wrap">
+    <div class="section-rule"></div>
+    <span class="tag">Background</span>
+    <h2 class="section-title" style="margin-bottom:36px;">Education &amp; certifications.</h2>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div class="edu-school">Humber College</div>
+        <div class="edu-detail">Post Graduate Certificate, Business Analytics · 2021–2023</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-school">Maharaja Surajmal Institute</div>
+        <div class="edu-detail">BBA, Management · 2018–2021</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-school">GrowthX® &amp; PPC Mastery</div>
+        <div class="edu-detail">Growth Marketing &amp; Performance Marketing communities · 2025–2026</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-school">Certifications</div>
+        <div class="edu-detail">Google Data Analytics Specialization · SQL (Intermediate) · Intro to Python · Basic Programmatic</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-bg-text">Let's talk</div>
+  <div class="wrap">
+    <div class="section-rule"></div>
+    <p style="font-size:14px;color:var(--sub-dark);margin:18px 0 0;">English · Hindi · French — open to remote or Toronto-based roles and collaborations.</p>
+    <h2>I help startups find — and scale — the channel that actually moves the business.</h2>
+    <p>If you're building something early-stage or growth-stage and need someone who can own paid acquisition end to end, let's talk.</p>
+    <div class="hero-actions">
+      <a href="mailto:shivamsury2000@gmail.com" class="btn btn-fill-dark">shivamsury2000@gmail.com</a>
+      <a href="https://www.linkedin.com/in/shivamsury" target="_blank" rel="noopener" class="btn btn-on-dark">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Shivam Sury. All rights reserved.</span>
+    <div class="flinks">
+      <a href="#problem">Context</a>
+      <a href="#approach">Approach</a>
+      <a href="https://www.linkedin.com/in/shivamsury" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
